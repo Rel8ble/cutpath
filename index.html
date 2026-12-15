@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CutPath | Free PNG to SVG Converter for Cricut and Silhouette</title>
+<meta name="description" content="Turn any PNG or JPG into a clean, layered, cut-ready SVG or DXF in seconds. Runs in your browser, so your image never leaves your device.">
+<meta property="og:title" content="CutPath: PNG to cut-ready SVG in seconds">
+<meta property="og:description" content="Layered SVG and DXF files for Cricut and Silhouette. Nothing to install, nothing uploaded.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' rx='7' fill='%23c6f432'/%3E%3Cpath d='M7 20c4-10 10-10 14 0M7 8h14' stroke='%23141a00' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#0c0e11; --panel:#14171c; --panel2:#1a1e25; --line:#262b34;
+    --text:#eef1f5; --mute:#8d96a5; --accent:#c6f432; --accent-ink:#141a00; --pink:#ff4fa3;
+    --sans:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    --mono:ui-monospace,"Cascadia Code",Consolas,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--sans);background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;line-height:1.5}
+  button{font:inherit;cursor:pointer;color:inherit}
+  a{color:inherit}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+
+  header{position:sticky;top:0;z-index:30;background:rgba(12,14,17,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:58px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.1rem;letter-spacing:-.01em;text-decoration:none}
+  .brand svg{width:28px;height:28px}
+  .navr{display:flex;align-items:center;gap:18px;font-size:.88rem}
+  .navr a{color:var(--mute);text-decoration:none}
+  .navr a:hover{color:var(--text)}
+  .pill{font-size:.78rem;color:var(--mute);border:1px solid var(--line);padding:6px 12px;border-radius:999px;font-family:var(--mono);white-space:nowrap}
+  .pill b{color:var(--accent)}
+
+  .hero{padding:34px 0 22px;text-align:center}
+  .hero h1{font-size:clamp(1.8rem,4.2vw,3rem);letter-spacing:-.03em;line-height:1.08;font-weight:800}
+  .hero h1 em{font-style:normal;color:var(--accent)}
+  .hero p{color:var(--mute);max-width:60ch;margin:12px auto 0;font-size:1.02rem}
+
+  /* tool */
+  .app{display:grid;grid-template-columns:318px 1fr;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--panel);height:min(80vh,760px);min-height:600px;box-shadow:0 40px 80px -50px #000}
+  aside{border-right:1px solid var(--line);padding:16px;overflow:auto;display:flex;flex-direction:column;gap:15px}
+  .drop{border:1.5px dashed #3a414d;border-radius:13px;padding:16px 12px;text-align:center;background:var(--panel2);transition:border-color .15s, background .15s;cursor:pointer}
+  .drop:hover,.drop.over{border-color:var(--accent);background:#1d2320}
+  .drop strong{display:block;font-size:.95rem}
+  .drop span{font-size:.79rem;color:var(--mute)}
+  h4{font-size:.69rem;letter-spacing:.13em;text-transform:uppercase;color:var(--mute);margin-bottom:8px;font-weight:700}
+  .chips{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .chip{background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:8px 6px;font-size:.82rem;font-weight:600;color:var(--mute);transition:all .12s}
+  .chip:hover{color:var(--text);border-color:#3a414d}
+  .chip.on{border-color:var(--accent);color:var(--accent)}
+  .seg{display:grid;grid-template-columns:1fr 1fr;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:3px}
+  .seg button{background:none;border:0;color:var(--mute);padding:7px;border-radius:7px;font-size:.85rem;font-weight:700}
+  .seg button.on{background:var(--accent);color:var(--accent-ink)}
+  .row{display:flex;align-items:center;justify-content:space-between;font-size:.86rem;margin-bottom:5px;gap:8px}
+  .row output{font-family:var(--mono);color:var(--accent);font-size:.8rem}
+  input[type=range]{width:100%;accent-color:var(--accent);margin-bottom:10px}
+  .check{display:flex;align-items:center;gap:9px;font-size:.86rem;margin-bottom:8px;cursor:pointer}
+  .check input{accent-color:var(--accent);width:16px;height:16px}
+  input[type=color]{width:32px;height:24px;border:1px solid var(--line);border-radius:6px;background:none;padding:0;cursor:pointer}
+  input[type=number]{width:78px;background:var(--panel2);border:1px solid var(--line);border-radius:8px;color:var(--text);padding:6px 8px;font:inherit;font-size:.85rem}
+  .mini{background:var(--panel2);border:1px solid var(--line);border-radius:7px;padding:3px 9px;font-size:.76rem;color:var(--accent);font-weight:700}
+  .layers{display:grid;gap:5px;margin-top:2px}
+  .layer{display:flex;align-items:center;gap:9px;background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:6px 9px;font-size:.8rem}
+  .layer input[type=checkbox]{accent-color:var(--accent);width:15px;height:15px}
+  .layer span{flex:1;font-family:var(--mono);color:var(--mute)}
+  .layer button{background:none;border:0;color:var(--accent);font-size:.76rem;font-weight:700}
+
+  .actions{margin-top:auto;display:grid;gap:7px;padding-top:4px}
+  .primary{background:var(--accent);color:var(--accent-ink);border:0;border-radius:11px;padding:12px;font-weight:800;font-size:.95rem;transition:transform .12s, filter .12s;text-align:center;text-decoration:none;display:block}
+  .primary:hover:not(:disabled){transform:translateY(-1px);filter:brightness(1.07)}
+  .trio{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px}
+  .secondary{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:9px 4px;font-weight:700;font-size:.82rem}
+  .secondary:hover:not(:disabled){border-color:#3a414d}
+  button:disabled{opacity:.4;cursor:not-allowed}
+
+  .stage{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);min-height:0;min-width:0}
+  .pane{background:var(--bg);display:flex;flex-direction:column;min-height:0;min-width:0}
+  .bar{font-size:.69rem;letter-spacing:.13em;text-transform:uppercase;color:var(--mute);padding:0 14px;height:42px;font-weight:700;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);gap:10px}
+  .bar .stat{font-family:var(--mono);text-transform:none;letter-spacing:0;color:var(--text);font-weight:500;font-size:.74rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tog{display:flex;gap:3px;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:2px}
+  .tog button{background:none;border:0;font-size:.7rem;font-weight:700;color:var(--mute);padding:4px 9px;border-radius:6px;letter-spacing:.04em}
+  .tog button.on{background:#2a303a;color:var(--text)}
+  .view{flex:1;display:grid;place-items:center;padding:20px;min-height:0;overflow:hidden;
+    background-color:#eceef1;
+    background-image:linear-gradient(45deg,#d8dbe0 25%,transparent 25%),linear-gradient(-45deg,#d8dbe0 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#d8dbe0 75%),linear-gradient(-45deg,transparent 75%,#d8dbe0 75%);
+    background-size:20px 20px;background-position:0 0,0 10px,10px -10px,-10px 0}
+  .view img,.view svg{max-width:100%;max-height:100%;width:auto;height:auto;display:block}
+  .view.lines{background:#101317;background-image:none}
+  .view.lines svg path{fill:none!important;stroke:var(--pink);stroke-width:1.3;vector-effect:non-scaling-stroke}
+
+  /* content */
+  section{padding:70px 0}
+  .eyebrow{font-size:.74rem;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);font-weight:700}
+  h2{font-size:clamp(1.5rem,3vw,2.2rem);letter-spacing:-.025em;margin:8px 0 10px;line-height:1.15}
+  .sub{color:var(--mute);max-width:58ch}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:32px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}
+  .card b{display:block;font-size:1.02rem;margin-bottom:5px}
+  .card p{color:var(--mute);font-size:.93rem}
+  .num{font-family:var(--mono);color:var(--accent);font-size:.8rem;margin-bottom:10px;display:block}
+  .plans{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:32px;max-width:760px}
+  .plan .price{font-size:2.3rem;font-weight:800;letter-spacing:-.03em;margin:6px 0 2px}
+  .plan .price small{font-size:.9rem;color:var(--mute);font-weight:500}
+  .plan ul{list-style:none;margin:14px 0 18px;display:grid;gap:7px;color:var(--mute);font-size:.93rem}
+  .plan li::before{content:"✓ ";color:var(--accent);font-weight:800}
+  .plan.best{border-color:var(--accent)}
+  details{border-bottom:1px solid var(--line);padding:16px 0;max-width:780px}
+  summary{font-weight:700;cursor:pointer;font-size:1.02rem}
+  details p{color:var(--mute);margin-top:9px;font-size:.95rem}
+  footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mute);font-size:.85rem}
+
+  .modal{position:fixed;inset:0;background:rgba(5,6,8,.74);display:none;place-items:center;z-index:50;padding:20px}
+  .modal.show{display:grid}
+  .box{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:30px;max-width:400px;text-align:center}
+  .box h3{font-size:1.35rem;margin-bottom:8px;letter-spacing:-.01em}
+  .box p{color:var(--mute);font-size:.93rem;margin-bottom:18px}
+  .box .price{font-size:2.4rem;font-weight:800;color:var(--accent)}
+  .linkbtn{background:none;border:0;color:var(--mute);font-size:.84rem;text-decoration:underline;text-underline-offset:3px;margin-top:14px}
+  .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,30px);background:var(--accent);color:var(--accent-ink);font-weight:800;padding:11px 20px;border-radius:999px;opacity:0;transition:all .25s;z-index:60;font-size:.9rem;pointer-events:none}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  @media (max-width:900px){
+    .app{grid-template-columns:1fr;height:auto}
+    aside{border-right:0;border-bottom:1px solid var(--line)}
+    .stage{grid-template-columns:1fr}
+    .view{height:320px}
+    .grid3,.plans{grid-template-columns:1fr}
+    .navr a{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top">
+      <svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#c6f432"/><path d="M7 20c4-10 10-10 14 0M7 8h14" stroke="#141a00" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>
+      CutPath
+    </a>
+    <div class="navr">
+      <a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
+      <div class="pill" id="left"></div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap" id="top">
+  <div class="hero">
+    <h1>Any picture into a <em>cut-ready SVG</em>. In seconds.</h1>
+    <p>Clean, layered files for Cricut and Silhouette. Nothing to install, and your image never leaves your device.</p>
+  </div>
+
+  <div class="app">
+    <aside>
+      <div class="drop" id="drop">
+        <strong>Drop, paste or click to add an image</strong>
+        <span>PNG, JPG or WebP</span>
+        <input type="file" id="file" accept="image/*" hidden>
+      </div>
+
+      <div>
+        <h4>Quick start</h4>
+        <div class="chips">
+          <button class="chip" data-p="logo">Logo or text</button>
+          <button class="chip" data-p="line">Line art</button>
+          <button class="chip" data-p="clip">Color clipart</button>
+          <button class="chip" data-p="photo">Photo</button>
+        </div>
+      </div>
+
+      <div>
+        <h4>Mode</h4>
+        <div class="seg"><button id="mMono">Single color</button><button id="mColor" class="on">Color layers</button></div>
+      </div>
+
+      <div id="gMono" hidden>
+        <div class="row"><span>Threshold</span><span><button class="mini" id="auto">Auto</button> <output id="oThr">128</output></span></div>
+        <input type="range" id="thr" min="5" max="250" value="128">
+        <label class="check"><input type="checkbox" id="inv"> Invert (trace the light parts)</label>
+        <div class="row"><span>Fill color</span><input type="color" id="ink" value="#111111"></div>
+      </div>
+
+      <div id="gColor">
+        <div class="row"><span>Colors</span><output id="oK">6</output></div>
+        <input type="range" id="k" min="2" max="10" value="6">
+        <label class="check"><input type="checkbox" id="nobg" checked> Remove background</label>
+        <div class="layers" id="layers"></div>
+      </div>
+
+      <div>
+        <h4>Cleanup</h4>
+        <div class="row"><span>Simplify</span><output id="oTol">1.2</output></div>
+        <input type="range" id="tol" min="0" max="50" value="12">
+        <div class="row"><span>Remove specks under</span><output id="oSpk">30 px</output></div>
+        <input type="range" id="spk" min="0" max="400" value="30">
+        <label class="check"><input type="checkbox" id="smooth" checked> Smooth curves</label>
+        <div class="row"><span>Output width (inches)</span><input type="number" id="win" min="0.5" max="48" step="0.25" value="6"></div>
+      </div>
+
+      <div class="actions">
+        <button class="primary" id="dl" disabled>Download SVG</button>
+        <div class="trio">
+          <button class="secondary" id="dxf" disabled>DXF</button>
+          <button class="secondary" id="png" disabled>PNG</button>
+          <button class="secondary" id="cp" disabled>Copy</button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="stage">
+      <div class="pane"><div class="bar">Original <span class="stat" id="iSize"></span></div><div class="view" id="vOrig"></div></div>
+      <div class="pane">
+        <div class="bar">
+          <div class="tog"><button id="vFill" class="on">FILL</button><button id="vLines">CUT LINES</button></div>
+          <span class="stat" id="iStat"></span>
+        </div>
+        <div class="view" id="vOut"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="how">
+  <div class="wrap">
+    <div class="eyebrow">How it works</div>
+    <h2>Three steps from picture to project.</h2>
+    <div class="grid3">
+      <div class="card"><span class="num">01</span><b>Add your image</b><p>Drop in a PNG, JPG or WebP, or paste a screenshot straight from your clipboard.</p></div>
+      <div class="card"><span class="num">02</span><b>Pick a quick start</b><p>Logo, line art, clipart or photo. Then fine-tune colors and cleanup while the preview updates live.</p></div>
+      <div class="card"><span class="num">03</span><b>Download and cut</b><p>Grab an SVG for Cricut Design Space or a DXF for Silhouette Studio, sized in inches.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="eyebrow">Why CutPath</div>
+    <h2>Built for cutting, not for designers.</h2>
+    <div class="grid3">
+      <div class="card"><b>Real color layers</b><p>Each color becomes its own layer you can recolor, hide or download alone, one per sheet of vinyl.</p></div>
+      <div class="card"><b>See the blade path</b><p>Switch to Cut Lines to see exactly what your machine will cut before you waste material.</p></div>
+      <div class="card"><b>Fewer points, faster cuts</b><p>Simplify and speck removal strip out the junk that makes machines stutter and tear.</p></div>
+      <div class="card"><b>DXF included</b><p>Silhouette Studio Basic Edition opens DXF files, so you do not need a paid upgrade to use your design.</p></div>
+      <div class="card"><b>Private by design</b><p>Everything runs in your browser. Your image is never uploaded to a server.</p></div>
+      <div class="card"><b>Sized in inches</b><p>Set the width once and the file opens at the size you plan to cut.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing" style="padding-top:0">
+  <div class="wrap">
+    <div class="eyebrow">Pricing</div>
+    <h2>Try it free. Pay once if you love it.</h2>
+    <div class="plans">
+      <div class="card plan">
+        <b>Free</b>
+        <div class="price">$0</div>
+        <ul><li>3 exports</li><li>Every feature included</li><li>No account needed</li></ul>
+        <a class="secondary" style="display:block;text-align:center;text-decoration:none;padding:11px" href="#top">Start converting</a>
+      </div>
+      <div class="card plan best">
+        <b>Unlimited</b>
+        <div class="price">$9 <small>one time</small></div>
+        <ul><li>Unlimited SVG, DXF and PNG exports</li><li>No subscription, ever</li><li>Use it for products you sell</li></ul>
+        <a class="primary buy" href="#">Unlock unlimited</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:0">
+  <div class="wrap">
+    <div class="eyebrow">FAQ</div>
+    <h2>Quick answers.</h2>
+    <details><summary>How do I use the file in Cricut Design Space?</summary><p>Download the SVG, open Design Space, choose Upload, then Upload Image, and pick the file. Each color arrives as its own layer.</p></details>
+    <details><summary>Does it work with Silhouette Studio?</summary><p>Yes. Use the DXF button. Silhouette Studio Basic Edition opens DXF files, and Designer Edition or higher also opens SVG.</p></details>
+    <details><summary>Is my image uploaded anywhere?</summary><p>No. The conversion happens inside your browser on your own device.</p></details>
+    <details><summary>What images work best?</summary><p>Clear shapes with solid colors, like logos, clipart and bold drawings. Photos work best with fewer colors and a higher speck setting.</p></details>
+    <details><summary>Can I sell things I make with these files?</summary><p>The files you create are yours. Make sure you have the rights to the original image you convert.</p></details>
+  </div>
+</section>
+
+<footer><div class="wrap">CutPath · PNG to SVG for crafters</div></footer>
+
+<div class="modal" id="pay">
+  <div class="box">
+    <h3>You used your 3 free exports</h3>
+    <p>Unlock unlimited exports on this device. One payment, no subscription.</p>
+    <div class="price">$9</div>
+    <p>one time</p>
+    <a class="primary buy" href="#">Unlock unlimited</a>
+    <button class="linkbtn" id="closePay">Not now</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ---- settings ---- */
+const FREE_EXPORTS = 3;
+const PAYMENT_LINK = "";          // checkout link; set its success page to this site with ?unlock=thanks
+
+/* ---- state ---- */
+const $ = id => document.getElementById(id);
+const src = document.createElement('canvas');
+let W = 0, H = 0, px = null, svgText = '', mode = 'color', layers = [], timer = 0;
+
+function toast(t){ const e = $('toast'); e.textContent = t; e.classList.add('show'); clearTimeout(e._t); e._t = setTimeout(() => e.classList.remove('show'), 1700); }
+
+/* ---- loading ---- */
+function useImage(img){
+  const long = Math.max(img.width, img.height);
+  const target = Math.min(1400, Math.max(long, Math.min(long * 2, 1000)));   // small images are enlarged for smoother edges
+  const s = target / long;
+  W = Math.max(1, Math.round(img.width * s)); H = Math.max(1, Math.round(img.height * s));
+  src.width = W; src.height = H;
+  const c = src.getContext('2d', { willReadFrequently: true });
+  c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high';
+  c.clearRect(0, 0, W, H); c.drawImage(img, 0, 0, W, H);
+  px = c.getImageData(0, 0, W, H).data;
+  const el = new Image(); el.src = src.toDataURL(); el.alt = 'Original image';
+  $('vOrig').replaceChildren(el);
+  $('iSize').textContent = img.width + ' × ' + img.height;
+  setThr(otsu());
+  quantize();
+}
+function readFile(f){
+  if (!f || !f.type.startsWith('image/')){ toast('That file is not an image'); return; }
+  const img = new Image();
+  img.onload = () => { useImage(img); URL.revokeObjectURL(img.src); };
+  img.onerror = () => toast('Could not read that image');
+  img.src = URL.createObjectURL(f);
+}
+function sample(){
+  const c = document.createElement('canvas'); c.width = 800; c.height = 600;
+  const g = c.getContext('2d');
+  g.fillStyle = '#ffffff'; g.fillRect(0, 0, 800, 600);
+  g.fillStyle = '#f2a93b'; g.beginPath(); g.arc(590, 190, 96, 0, 7); g.fill();
+  g.fillStyle = '#3f9a63'; g.beginPath(); g.moveTo(0, 600); g.quadraticCurveTo(250, 220, 530, 600); g.fill();
+  g.fillStyle = '#1e5a3a'; g.beginPath(); g.moveTo(300, 600); g.quadraticCurveTo(590, 300, 800, 600); g.fill();
+  g.fillStyle = '#e2574c'; g.beginPath();
+  for (let i = 0; i < 10; i++){ const r = i % 2 ? 26 : 62, a = -Math.PI / 2 + i * Math.PI / 5; g.lineTo(180 + r * Math.cos(a), 330 + r * Math.sin(a)); }
+  g.fill();
+  g.fillStyle = '#20242c'; g.font = '900 150px "Arial Black", Arial, sans-serif'; g.fillText('CUT', 50, 190);
+  const img = new Image(); img.onload = () => useImage(img); img.src = c.toDataURL();
+}
+
+/* ---- single color ---- */
+function otsu(){
+  const h = new Uint32Array(256); let n = 0;
+  for (let p = 0; p < px.length; p += 4){ if (px[p + 3] < 128) continue; h[(0.299 * px[p] + 0.587 * px[p + 1] + 0.114 * px[p + 2]) | 0]++; n++; }
+  if (!n) return 128;
+  let sum = 0; for (let i = 0; i < 256; i++) sum += i * h[i];
+  let sb = 0, wb = 0, best = 0, t = 128;
+  for (let i = 0; i < 256; i++){
+    wb += h[i]; if (!wb) continue; const wf = n - wb; if (!wf) break;
+    sb += i * h[i]; const d = sb / wb - (sum - sb) / wf, v = wb * wf * d * d;
+    if (v > best){ best = v; t = i; }
+  }
+  return Math.min(250, Math.max(5, t + 1));
+}
+function setThr(v){ $('thr').value = v; $('oThr').textContent = v; }
+function monoLayers(){
+  const thr = +$('thr').value, inv = $('inv').checked, m = new Uint8Array(W * H);
+  for (let i = 0, p = 0; i < m.length; i++, p += 4){
+    if (px[p + 3] < 128) continue;
+    const lum = 0.299 * px[p] + 0.587 * px[p + 1] + 0.114 * px[p + 2];
+    m[i] = (inv ? lum >= thr : lum < thr) ? 1 : 0;
+  }
+  return [{ mask: m, color: $('ink').value, on: true }];
+}
+
+/* ---- color layers ---- */
+function colorLayers(){
+  const k = +$('k').value, n = W * H, step = Math.max(1, Math.floor(n / 24000));
+  const flat = [], any = [];
+  for (let i = 0; i < n; i += step){
+    const p = i * 4; if (px[p + 3] < 128) continue;
+    const s = [px[p], px[p + 1], px[p + 2]]; any.push(s);
+    const r = (i % W < W - 1) ? p + 4 : p, b = (i + W < n) ? p + W * 4 : p;      // skip blended edge pixels
+    const d = Math.abs(px[p] - px[r]) + Math.abs(px[p + 1] - px[r + 1]) + Math.abs(px[p + 2] - px[r + 2])
+            + Math.abs(px[p] - px[b]) + Math.abs(px[p + 1] - px[b + 1]) + Math.abs(px[p + 2] - px[b + 2]);
+    if (d < 18) flat.push(s);
+  }
+  const smp = flat.length > 400 ? flat : any;
+  if (!smp.length) return [];
+  let cen = [smp[smp.length >> 1].slice()];
+  const dist = new Float64Array(smp.length).fill(1e12);
+  while (cen.length < k){                         // start from the colors that are farthest apart
+    const c = cen[cen.length - 1]; let bi = 0, bd = -1;
+    for (let i = 0; i < smp.length; i++){
+      const s = smp[i], d = (s[0] - c[0]) ** 2 + (s[1] - c[1]) ** 2 + (s[2] - c[2]) ** 2;
+      if (d < dist[i]) dist[i] = d;
+      if (dist[i] > bd){ bd = dist[i]; bi = i; }
+    }
+    if (bd < 60) break;                           // the image has fewer real colors than asked for
+    cen.push(smp[bi].slice());
+  }
+  const near = (r, g, b) => { let bi = 0, bd = 1e12; for (let j = 0; j < cen.length; j++){ const c = cen[j], d = (r - c[0]) ** 2 + (g - c[1]) ** 2 + (b - c[2]) ** 2; if (d < bd){ bd = d; bi = j; } } return bi; };
+  for (let it = 0; it < 10; it++){
+    const sum = cen.map(() => [0, 0, 0, 0]);
+    for (const s of smp){ const j = near(s[0], s[1], s[2]); sum[j][0] += s[0]; sum[j][1] += s[1]; sum[j][2] += s[2]; sum[j][3]++; }
+    cen = cen.map((c, j) => sum[j][3] ? [sum[j][0] / sum[j][3], sum[j][1] / sum[j][3], sum[j][2] / sum[j][3]] : c);
+  }
+  const kk = cen.length, lab = new Uint8Array(n).fill(255), count = new Array(kk).fill(0);
+  for (let i = 0, p = 0; i < n; i++, p += 4){ if (px[p + 3] < 128) continue; const j = near(px[p], px[p + 1], px[p + 2]); lab[i] = j; count[j]++; }
+  let bg = -1;
+  if ($('nobg').checked){
+    const votes = {}; let best = 0;
+    for (const i of [0, W - 1, n - W, n - 1, W >> 1, n - (W >> 1)]) if (lab[i] !== 255) votes[lab[i]] = (votes[lab[i]] || 0) + 1;
+    for (const j in votes) if (votes[j] > best){ best = votes[j]; bg = +j; }
+  }
+  const out = [];
+  for (let j = 0; j < kk; j++){
+    if (j === bg || !count[j]) continue;
+    const m = new Uint8Array(n); for (let i = 0; i < n; i++) if (lab[i] === j) m[i] = 1;
+    out.push({ mask: m, color: '#' + cen[j].map(v => Math.round(v).toString(16).padStart(2, '0')).join(''), size: count[j], on: true });
+  }
+  return out.sort((a, b) => b.size - a.size);
+}
+
+/* ---- tracing: follow the cracks between filled and empty pixels ---- */
+function trace(mask){
+  const VW = W + 1, next = new Map();
+  const add = (a, b) => { const v = next.get(a); if (v === undefined) next.set(a, b); else if (typeof v === 'number') next.set(a, [v, b]); else v.push(b); };
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++){
+    if (!mask[y * W + x]) continue;
+    const tl = y * VW + x, tr = tl + 1, bl = tl + VW, br = bl + 1;
+    if (y === 0 || !mask[(y - 1) * W + x]) add(tl, tr);
+    if (x === W - 1 || !mask[y * W + x + 1]) add(tr, br);
+    if (y === H - 1 || !mask[(y + 1) * W + x]) add(br, bl);
+    if (x === 0 || !mask[y * W + x - 1]) add(bl, tl);
+  }
+  const take = key => {
+    const v = next.get(key); if (v === undefined) return -1;
+    if (typeof v === 'number'){ next.delete(key); return v; }
+    const r = v.pop(); if (v.length === 1) next.set(key, v[0]); return r;
+  };
+  const loops = [];
+  for (const start of next.keys()){
+    while (next.has(start)){
+      const pts = []; let cur = start;
+      do { pts.push([cur % VW, (cur / VW) | 0]); cur = take(cur); } while (cur !== start && cur !== -1);
+      loops.push(pts);
+    }
+  }
+  return loops;
+}
+const area = p => { let a = 0; for (let i = 0, n = p.length; i < n; i++){ const q = p[(i + 1) % n]; a += p[i][0] * q[1] - q[0] * p[i][1]; } return a / 2; };
+function dropCollinear(p){
+  const o = [], n = p.length;
+  for (let i = 0; i < n; i++){
+    const a = p[(i + n - 1) % n], b = p[i], c = p[(i + 1) % n];
+    if ((b[0] - a[0]) * (c[1] - b[1]) - (b[1] - a[1]) * (c[0] - b[0]) !== 0) o.push(b);
+  }
+  return o;
+}
+function dp(p, tol){
+  const keep = new Uint8Array(p.length); keep[0] = keep[p.length - 1] = 1;
+  const st = [[0, p.length - 1]];
+  while (st.length){
+    const [a, b] = st.pop(); if (b - a < 2) continue;
+    const ax = p[a][0], ay = p[a][1], dx = p[b][0] - ax, dy = p[b][1] - ay, len = Math.hypot(dx, dy);
+    let mi = -1, md = tol;
+    for (let i = a + 1; i < b; i++){
+      const d = len ? Math.abs(dy * (p[i][0] - ax) - dx * (p[i][1] - ay)) / len : Math.hypot(p[i][0] - ax, p[i][1] - ay);
+      if (d > md){ md = d; mi = i; }
+    }
+    if (mi !== -1){ keep[mi] = 1; st.push([a, mi], [mi, b]); }
+  }
+  return p.filter((_, i) => keep[i]);
+}
+function simplify(p, tol){
+  p = dropCollinear(p);
+  if (tol <= 0 || p.length < 5) return p;
+  let far = 0, fd = -1;
+  for (let i = 1; i < p.length; i++){ const d = (p[i][0] - p[0][0]) ** 2 + (p[i][1] - p[0][1]) ** 2; if (d > fd){ fd = d; far = i; } }
+  const a = dp(p.slice(0, far + 1), tol), b = dp(p.slice(far).concat([p[0]]), tol);
+  return a.slice(0, -1).concat(b.slice(0, -1));
+}
+const f = v => (Math.round(v * 10) / 10).toString();
+const isCorner = (a, b, c) => {
+  const l1 = Math.hypot(b[0] - a[0], b[1] - a[1]), l2 = Math.hypot(c[0] - b[0], c[1] - b[1]);
+  const cos = ((a[0] - b[0]) * (c[0] - b[0]) + (a[1] - b[1]) * (c[1] - b[1])) / ((l1 * l2) || 1);
+  return l1 > 9 && l2 > 9 && cos > -0.55;          // long straight edges meeting sharply stay crisp
+};
+function toPath(p, smooth){
+  const n = p.length;
+  if (!smooth || n < 4) return 'M' + p.map(q => f(q[0]) + ' ' + f(q[1])).join('L') + 'Z';
+  const mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+  const m0 = mid(p[n - 1], p[0]); let d = 'M' + f(m0[0]) + ' ' + f(m0[1]);
+  for (let i = 0; i < n; i++){
+    const a = p[(i + n - 1) % n], b = p[i], c = p[(i + 1) % n], m = mid(b, c);
+    d += isCorner(a, b, c) ? 'L' + f(b[0]) + ' ' + f(b[1]) + 'L' + f(m[0]) + ' ' + f(m[1])
+                           : 'Q' + f(b[0]) + ' ' + f(b[1]) + ' ' + f(m[0]) + ' ' + f(m[1]);
+  }
+  return d + 'Z';
+}
+function flatten(p, smooth){                       // straight-line version of the same curve, for DXF
+  if (!smooth || p.length < 4) return p;
+  for (let it = 0; it < 2; it++){
+    const o = [], n = p.length;
+    for (let i = 0; i < n; i++){
+      const a = p[(i + n - 1) % n], b = p[i], c = p[(i + 1) % n];
+      if (it === 0 && isCorner(a, b, c)){ o.push(b); continue; }
+      o.push([b[0] * .75 + a[0] * .25, b[1] * .75 + a[1] * .25], [b[0] * .75 + c[0] * .25, b[1] * .75 + c[1] * .25]);
+    }
+    p = o;
+  }
+  return p;
+}
+
+/* ---- pipeline: quantize -> retrace -> render ---- */
+function quantize(){
+  if (!px) return;
+  layers = mode === 'mono' ? monoLayers() : colorLayers();
+  retrace(); drawLayerList();
+}
+function retrace(){
+  if (!px) return;
+  const tol = +$('tol').value / 10, spk = +$('spk').value;
+  for (const L of layers){
+    L.loops = [];
+    for (const loop of trace(L.mask)){
+      if (Math.abs(area(loop)) < spk) continue;
+      const s = simplify(loop, tol); if (s.length >= 3) L.loops.push(s);
+    }
+  }
+  render();
+}
+function buildSVG(only){
+  const smooth = $('smooth').checked, win = +$('win').value;
+  let body = '', n = 0;
+  layers.forEach((L, i) => {
+    if (only !== undefined ? i !== only : !L.on) return;
+    if (!L.loops.length) return;
+    body += '<path id="layer-' + (++n) + '" fill="' + L.color + '" fill-rule="evenodd" d="' + L.loops.map(p => toPath(p, smooth)).join('') + '"/>';
+  });
+  const size = win > 0 ? 'width="' + win + 'in" height="' + f(win * H / W * 10) / 10 + 'in"' : 'width="' + W + '" height="' + H + '"';
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" ' + size + '>' + body + '</svg>';
+}
+function render(){
+  if (!px) return;
+  svgText = buildSVG();
+  const doc = new DOMParser().parseFromString(svgText, 'image/svg+xml').documentElement;
+  doc.removeAttribute('width'); doc.removeAttribute('height');
+  doc.style.aspectRatio = W + '/' + H; doc.style.width = W + 'px';
+  $('vOut').replaceChildren(document.importNode(doc, true));
+  let shapes = 0, pts = 0;
+  for (const L of layers) if (L.on){ shapes += L.loops.length; for (const p of L.loops) pts += p.length; }
+  $('iStat').textContent = shapes + ' shapes · ' + pts + ' points · ' + (new Blob([svgText]).size / 1024).toFixed(1) + ' KB';
+  for (const id of ['dl', 'dxf', 'png', 'cp']) $(id).disabled = !shapes;
+}
+function drawLayerList(){
+  const box = $('layers'); box.replaceChildren();
+  if (mode !== 'color') return;
+  const total = W * H;
+  layers.forEach((L, i) => {
+    const row = document.createElement('div'); row.className = 'layer';
+    const cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = L.on; cb.title = 'Show or hide this layer';
+    cb.oninput = () => { L.on = cb.checked; render(); };
+    const col = document.createElement('input'); col.type = 'color'; col.value = L.color; col.title = 'Change this layer color';
+    col.oninput = () => { L.color = col.value; render(); };
+    const txt = document.createElement('span'); txt.textContent = 'Layer ' + (i + 1) + ' · ' + (L.size / total * 100).toFixed(0) + '%';
+    const one = document.createElement('button'); one.textContent = 'SVG'; one.title = 'Download only this layer';
+    one.onclick = () => { if (allow()) save(buildSVG(i), 'cutpath-layer-' + (i + 1) + '.svg', 'image/svg+xml'); };
+    row.append(cb, col, txt, one); box.append(row);
+  });
+}
+const soon = fn => { clearTimeout(timer); timer = setTimeout(fn, 110); };
+
+/* ---- exports and the free limit ---- */
+const unlocked = () => localStorage.getItem('cutpath_unlocked') === '1';
+const used = () => +(localStorage.getItem('cutpath_exports') || 0);
+function showLeft(){
+  if (unlocked()){ $('left').innerHTML = '<b>Unlimited</b> exports'; return; }
+  const l = Math.max(0, FREE_EXPORTS - used()); $('left').innerHTML = '<b>' + l + '</b> free export' + (l === 1 ? '' : 's') + ' left';
+}
+function allow(){
+  if (unlocked()) return true;
+  if (used() >= FREE_EXPORTS){ $('pay').classList.add('show'); return false; }
+  localStorage.setItem('cutpath_exports', used() + 1); showLeft(); return true;
+}
+function save(data, name, type){
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(data instanceof Blob ? data : new Blob([data], { type }));
+  a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 3000); toast('Saved ' + name);
+}
+function buildDXF(){
+  const smooth = $('smooth').checked, win = +$('win').value, s = win > 0 ? win / W : 1;
+  let o = '0\nSECTION\n2\nENTITIES\n';
+  layers.forEach((L, i) => {
+    if (!L.on) return;
+    for (const loop of L.loops){
+      o += '0\nPOLYLINE\n8\nLayer' + (i + 1) + '\n66\n1\n70\n1\n';
+      for (const q of flatten(loop, smooth)) o += '0\nVERTEX\n8\nLayer' + (i + 1) + '\n10\n' + (q[0] * s).toFixed(4) + '\n20\n' + ((H - q[1]) * s).toFixed(4) + '\n';
+      o += '0\nSEQEND\n';
+    }
+  });
+  return o + '0\nENDSEC\n0\nEOF\n';
+}
+$('dl').onclick = () => { if (allow()) save(svgText, 'cutpath.svg', 'image/svg+xml'); };
+$('dxf').onclick = () => { if (allow()) save(buildDXF(), 'cutpath.dxf', 'application/dxf'); };
+$('png').onclick = () => {
+  if (!allow()) return;
+  const s = 2000 / Math.max(W, H), c = document.createElement('canvas'); c.width = Math.round(W * s); c.height = Math.round(H * s);
+  const img = new Image();
+  img.onload = () => { c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); c.toBlob(b => save(b, 'cutpath.png')); };
+  img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgText);
+};
+$('cp').onclick = async () => {
+  if (!allow()) return;
+  try { await navigator.clipboard.writeText(svgText); toast('SVG code copied'); } catch { toast('Copy was blocked by the browser'); }
+};
+$('closePay').onclick = () => $('pay').classList.remove('show');
+document.querySelectorAll('.buy').forEach(b => {
+  if (PAYMENT_LINK) b.href = PAYMENT_LINK;
+  else b.onclick = e => { e.preventDefault(); toast('Checkout opens soon'); };
+});
+if (new URLSearchParams(location.search).get('unlock') === 'thanks'){
+  localStorage.setItem('cutpath_unlocked', '1'); history.replaceState(null, '', location.pathname); setTimeout(() => toast('Unlimited exports unlocked'), 400);
+}
+
+/* ---- controls ---- */
+$('drop').onclick = () => $('file').click();
+$('file').onchange = e => readFile(e.target.files[0]);
+['dragenter', 'dragover'].forEach(t => $('drop').addEventListener(t, e => { e.preventDefault(); $('drop').classList.add('over'); }));
+['dragleave', 'drop'].forEach(t => $('drop').addEventListener(t, e => { e.preventDefault(); $('drop').classList.remove('over'); }));
+$('drop').addEventListener('drop', e => readFile(e.dataTransfer.files[0]));
+window.addEventListener('dragover', e => e.preventDefault());
+window.addEventListener('drop', e => { e.preventDefault(); if (e.dataTransfer.files[0]) readFile(e.dataTransfer.files[0]); });
+window.addEventListener('paste', e => { const it = [...e.clipboardData.items].find(i => i.type.startsWith('image/')); if (it) readFile(it.getAsFile()); });
+
+function setMode(m, quiet){
+  mode = m; $('mMono').classList.toggle('on', m === 'mono'); $('mColor').classList.toggle('on', m === 'color');
+  $('gMono').hidden = m !== 'mono'; $('gColor').hidden = m !== 'color'; if (!quiet) quantize();
+}
+function setVal(id, v, out, fmt){ $(id).value = v; if (out) $(out).textContent = fmt ? fmt(v) : v; }
+const PRESETS = {
+  logo:  { mode: 'mono',  tol: 12, spk: 30,  smooth: true },
+  line:  { mode: 'mono',  tol: 6,  spk: 8,   smooth: true },
+  clip:  { mode: 'color', k: 6,   tol: 12, spk: 30,  smooth: true },
+  photo: { mode: 'color', k: 6,   tol: 18, spk: 120, smooth: true }
+};
+document.querySelectorAll('.chip').forEach(b => b.onclick = () => {
+  const p = PRESETS[b.dataset.p];
+  document.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c === b));
+  setVal('tol', p.tol, 'oTol', v => (v / 10).toFixed(1)); setVal('spk', p.spk, 'oSpk', v => v + ' px');
+  $('smooth').checked = p.smooth; if (p.k) setVal('k', p.k, 'oK');
+  if (p.mode === 'mono' && px) setThr(otsu());
+  setMode(p.mode);
+});
+$('mMono').onclick = () => setMode('mono'); $('mColor').onclick = () => setMode('color');
+$('auto').onclick = () => { if (px){ setThr(otsu()); quantize(); } };
+$('thr').oninput = e => { $('oThr').textContent = e.target.value; soon(quantize); };
+$('inv').oninput = () => quantize();
+$('ink').oninput = () => { if (layers[0]){ layers[0].color = $('ink').value; render(); } };
+$('k').oninput = e => { $('oK').textContent = e.target.value; soon(quantize); };
+$('nobg').oninput = () => quantize();
+$('tol').oninput = e => { $('oTol').textContent = (e.target.value / 10).toFixed(1); soon(retrace); };
+$('spk').oninput = e => { $('oSpk').textContent = e.target.value + ' px'; soon(retrace); };
+$('smooth').oninput = () => render();
+$('win').oninput = () => render();
+$('vFill').onclick = () => { $('vOut').classList.remove('lines'); $('vFill').classList.add('on'); $('vLines').classList.remove('on'); };
+$('vLines').onclick = () => { $('vOut').classList.add('lines'); $('vLines').classList.add('on'); $('vFill').classList.remove('on'); };
+
+showLeft();
+sample();
+</script>
+</body>
+</html>
