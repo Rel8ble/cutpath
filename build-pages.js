@@ -1,0 +1,36 @@
+// Builds the guide pages and sitemap.xml. Run: node build-pages.js
+const fs=require('fs'),path=require('path'),BASE='https://rel8ble.github.io/cutpath/';
+const G=[
+['png-to-svg-for-cricut','How to turn a PNG into an SVG for Cricut','Convert a PNG or JPG into a layered SVG that opens in Cricut Design Space. Free to try, works in your browser.',
+`<p>Design Space can cut a PNG, but it treats it as one flat picture. An SVG gives you clean cut lines and a separate layer for each color.</p>
+<h2>Steps</h2><ol><li>Open <a href="../">CutPath</a> and drop in your PNG or JPG.</li><li>Pick a quick start: Logo or text, Line art, Color clipart, or Photo.</li><li>Choose how many colors you want. Each one becomes its own layer.</li><li>Switch the preview to Cut lines to see what the blade will follow.</li><li>Set the width in inches and press Download SVG.</li><li>In Design Space, choose Upload, then Upload Image, and pick the file.</li></ol>
+<h2>If the cut looks messy</h2><ul><li>Raise "Remove specks" to drop tiny bits that tear vinyl.</li><li>Raise "Simplify" a little for smoother, faster cuts.</li><li>Use fewer colors. Two to four is plenty for most decals.</li><li>Start from the biggest, sharpest copy of the picture you have.</li></ul>`],
+['png-to-dxf-for-silhouette','How to turn a PNG into a DXF for Silhouette Studio Basic','Silhouette Studio Basic Edition opens DXF files but not SVG. Convert your PNG to DXF in your browser.',
+`<p>The free Basic Edition of Silhouette Studio does not open SVG files. It does open DXF, so you can use your own designs without paying for an upgrade.</p>
+<h2>Steps</h2><ol><li>Open <a href="../">CutPath</a> and drop in your PNG or JPG.</li><li>Pick the Logo or Line art quick start for a single clean outline.</li><li>Check the Cut lines preview.</li><li>Set the width in inches and press DXF.</li><li>In Silhouette Studio, choose File, then Open, and pick the file.</li></ol>
+<h2>Good to know</h2><ul><li>DXF holds lines, not fill colors, so shapes open as outlines.</li><li>If the size looks off, select everything and type the width you want.</li><li>Designer Edition and higher can open the SVG instead.</li></ul>`],
+['layered-svg-from-image','How to make a layered SVG from any image','Split a picture into one layer per color for multi-color vinyl. Works in your browser with nothing to install.',
+`<p>Multi-color vinyl needs one piece per color. A layered SVG does that split for you, so each color can go on its own mat.</p>
+<h2>Steps</h2><ol><li>Open <a href="../">CutPath</a> and add your image.</li><li>Choose Color layers, then set the number of colors.</li><li>Turn on Remove background if the picture sits on a plain backdrop.</li><li>Recolor or hide any layer you do not need.</li><li>Download everything as one SVG, or one layer at a time.</li></ol>
+<h2>Picking the number of colors</h2><ul><li>Logos: match the colors you can count.</li><li>Clipart: start at four and go up only if detail is lost.</li><li>Photos: three or four shades gives a poster look that is still possible to weed.</li></ul>`]];
+const page=([s,t,d,b])=>`<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${t} | CutPath</title><meta name="description" content="${d}"><link rel="canonical" href="${BASE}${s}/">
+<meta property="og:title" content="${t}"><meta property="og:description" content="${d}">
+<style>*{box-sizing:border-box;margin:0}body{font:17px/1.65 "Segoe UI",system-ui,sans-serif;background:#0c0e11;color:#eef1f5}
+header,main,footer{max-width:700px;margin:0 auto;padding:0 22px}header{padding-top:22px;font-weight:800;font-size:1.15rem}header a{color:inherit;text-decoration:none}
+a{color:#c6f432}h1{font-size:clamp(1.8rem,5.5vw,2.7rem);line-height:1.12;letter-spacing:-.02em;margin:34px 0 16px;text-wrap:balance}h2{font-size:1.25rem;margin:30px 0 8px}li{margin:7px 0}ol,ul{padding-left:22px}
+.btn{display:inline-block;background:#c6f432;color:#141a00;font-weight:700;text-decoration:none;padding:13px 22px;border-radius:10px;margin:30px 0 10px}footer{color:#8d96a5;font-size:.88rem;padding-top:26px;padding-bottom:44px}</style></head>
+<body><header><a href="../">CutPath</a></header><main><h1>${t}</h1>
+${b}
+<a class="btn" href="../">Convert an image</a><p>Your first 3 exports are free. Unlimited is $9, one time. Your image stays on your device.</p>
+<h2>More guides</h2><ul>${G.filter(g=>g[0]!==s).map(g=>`<li><a href="../${g[0]}/">${g[1]}</a></li>`).join('')}</ul></main>
+<footer>CutPath is independent and not affiliated with Cricut or Silhouette America.</footer></body></html>
+`;
+for(const g of G){fs.mkdirSync(path.join(__dirname,g[0]),{recursive:true});fs.writeFileSync(path.join(__dirname,g[0],'index.html'),page(g));}
+const u=[BASE,...G.map(g=>BASE+g[0]+'/')];
+fs.writeFileSync(path.join(__dirname,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${u.map(x=>`  <url><loc>${x}</loc></url>`).join('\n')}\n</urlset>\n`);
+const f=path.join(__dirname,'index.html');let h=fs.readFileSync(f,'utf8');
+if(!h.includes('rel="canonical"'))h=h.replace('<meta property="og:title"',`<link rel="canonical" href="${BASE}">\n<meta property="og:title"`);
+if(!h.includes('<!--guides-->'))h=h.replace('<footer><div class="wrap">',()=>`<footer><div class="wrap"><!--guides-->Guides: ${G.map(g=>`<a href="${g[0]}/">${g[1]}</a>`).join(' · ')}<br><!--/guides-->`);
+fs.writeFileSync(f,h);console.log(u.join('\n'));
