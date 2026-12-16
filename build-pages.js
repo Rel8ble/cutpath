@@ -1,6 +1,12 @@
 // Builds the guide pages and sitemap.xml. Run: node build-pages.js
 const fs=require('fs'),path=require('path'),BASE='https://rel8ble.github.io/cutpath/';
 const G=[
+['cricut-cuts-square-around-image','Why your Cricut cuts a square around your image, and how to fix it','Cricut cutting a box instead of your shape? The usual cause is a solid background in the picture. How to check it and fix it.',
+`<p>If Design Space shows your picture with a white box behind it, the machine will cut the box. Your file still has a solid background, even if it looks blank on a white page.</p>
+<h2>Check the file first</h2><ol><li>Open the picture over a dark background, or drop it on a colored page in any editor.</li><li>If you see a white or checkered rectangle, the background is part of the picture.</li><li>JPG files cannot be transparent, so a JPG always has a background.</li></ol>
+<h2>Fix 1: remove it in Design Space</h2><p>Upload the image again and use the background tools on the upload screen to clear the parts you do not want. Cricut's automatic background remover needs a Cricut Access plan.</p>
+<h2>Fix 2: turn the picture into an SVG</h2><ol><li>Open <a href="../">CutPath</a> and drop in the picture.</li><li>For a logo or a single color design, pick Logo or text. For artwork with several colors, pick Color clipart and leave "Remove background" ticked.</li><li>Press Cut lines. You should see the outline of your design and no rectangle around it.</li><li>If a rectangle is still there, find that color in the layer list and untick it.</li><li>Download the SVG and upload it to Design Space.</li></ol>
+<h2>Still seeing a box?</h2><ul><li>Check the canvas for a leftover square shape and delete it.</li><li>Scanned or photographed art often has a gray background. Raise the threshold or use fewer colors until it drops out.</li><li>For stickers, a print then cut image with a transparent background cuts around the art, not the page.</li></ul>`],
 ['png-to-svg-for-cricut','How to turn a PNG into an SVG for Cricut','Convert a PNG or JPG into a layered SVG that opens in Cricut Design Space. Free to try, works in your browser.',
 `<p>Design Space can cut a PNG, but it treats it as one flat picture. An SVG gives you clean cut lines and a separate layer for each color.</p>
 <h2>Steps</h2><ol><li>Open <a href="../">CutPath</a> and drop in your PNG or JPG.</li><li>Pick a quick start: Logo or text, Line art, Color clipart, or Photo.</li><li>Choose how many colors you want. Each one becomes its own layer.</li><li>Switch the preview to Cut lines to see what the blade will follow.</li><li>Set the width in inches and press Download SVG.</li><li>In Design Space, choose Upload, then Upload Image, and pick the file.</li></ol>
@@ -32,5 +38,6 @@ const u=[BASE,...G.map(g=>BASE+g[0]+'/')];
 fs.writeFileSync(path.join(__dirname,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${u.map(x=>`  <url><loc>${x}</loc></url>`).join('\n')}\n</urlset>\n`);
 const f=path.join(__dirname,'index.html');let h=fs.readFileSync(f,'utf8');
 if(!h.includes('rel="canonical"'))h=h.replace('<meta property="og:title"',`<link rel="canonical" href="${BASE}">\n<meta property="og:title"`);
-if(!h.includes('<!--guides-->'))h=h.replace('<footer><div class="wrap">',()=>`<footer><div class="wrap"><!--guides-->Guides: ${G.map(g=>`<a href="${g[0]}/">${g[1]}</a>`).join(' · ')}<br><!--/guides-->`);
+const links=`<!--guides-->Guides: ${G.map(g=>`<a href="${g[0]}/">${g[1]}</a>`).join(' · ')}<br><!--/guides-->`;
+h=h.includes('<!--guides-->')?h.replace(/<!--guides-->[\s\S]*?<!--\/guides-->/,()=>links):h.replace('<footer><div class="wrap">',()=>'<footer><div class="wrap">'+links);
 fs.writeFileSync(f,h);console.log(u.join('\n'));

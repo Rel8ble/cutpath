@@ -283,7 +283,7 @@
   </div>
 </section>
 
-<footer><div class="wrap"><!--guides-->Guides: <a href="png-to-svg-for-cricut/">How to turn a PNG into an SVG for Cricut</a> · <a href="png-to-dxf-for-silhouette/">How to turn a PNG into a DXF for Silhouette Studio Basic</a> · <a href="layered-svg-from-image/">How to make a layered SVG from any image</a><br><!--/guides-->CutPath · PNG to SVG for crafters</div></footer>
+<footer><div class="wrap"><!--guides-->Guides: <a href="cricut-cuts-square-around-image/">Why your Cricut cuts a square around your image, and how to fix it</a> · <a href="png-to-svg-for-cricut/">How to turn a PNG into an SVG for Cricut</a> · <a href="png-to-dxf-for-silhouette/">How to turn a PNG into a DXF for Silhouette Studio Basic</a> · <a href="layered-svg-from-image/">How to make a layered SVG from any image</a><br><!--/guides-->CutPath · PNG to SVG for crafters</div></footer>
 
 <div class="modal" id="pay">
   <div class="box">
@@ -590,7 +590,8 @@ function save(data, name, type){
 }
 function buildDXF(){
   const smooth = $('smooth').checked, win = +$('win').value, s = win > 0 ? win / W : 1;
-  let o = '0\nSECTION\n2\nENTITIES\n';
+  // tell the cutting program the numbers are inches (or unitless when no width is set)
+  let o = '0\nSECTION\n2\nHEADER\n9\n$INSUNITS\n70\n' + (win > 0 ? 1 : 0) + '\n0\nENDSEC\n0\nSECTION\n2\nENTITIES\n';
   layers.forEach((L, i) => {
     if (!L.on) return;
     for (const loop of L.loops){
