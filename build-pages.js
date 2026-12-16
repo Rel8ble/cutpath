@@ -1,6 +1,13 @@
 // Builds the guide pages and sitemap.xml. Run: node build-pages.js
 const fs=require('fs'),path=require('path'),BASE='https://rel8ble.github.io/cutpath/';
 const G=[
+['handwriting-to-svg-for-cricut','How to turn handwriting into an SVG for Cricut','Turn a handwritten recipe card, note or signature into a cut-ready SVG for Cricut, even if the photo has shadows on the paper.',
+`<p>A handwritten recipe, a note or a child's signature makes a good gift on a towel, mug or sign. Two things usually spoil the file: shadows on the paper, and pen lines too thin to cut. Here is how to fix both.</p>
+<p><img src="../handwriting-before-after.jpg" width="1200" height="520" style="width:100%;height:auto;border-radius:10px" alt="A sample handwritten card with a shadow across it, next to the clean cut file CutPath made from it"></p>
+<h2>Take a usable photo</h2><ol><li>Lay the paper flat near a window and shoot from straight above.</li><li>Fill the frame with the writing. Crop out the table, or its edge gets traced too.</li><li>Old cards are often faint. Scan them if you can, and never trace over the original.</li></ol>
+<h2>Convert it</h2><ol><li>Open <a href="../">CutPath</a> and drop in the photo.</li><li>Press the Handwriting quick start. It evens out shadows and thickens the strokes a little.</li><li>Letters still thin? Raise "Thicken lines". Loops in letters like e and a closing up? Lower it.</li><li>Dots or commas missing? Lower "Remove specks". Dust showing up? Raise it.</li><li>Press Cut lines to check the outline, set the width in inches, and download the SVG.</li></ol>
+<h2>Cut or draw?</h2><ul><li>To cut vinyl or iron-on, leave the layer on Basic Cut. The blade follows the outline of each letter.</li><li>With a pen, the machine draws that outline too, so wide letters look hollow. A true single-line pen file needs different software.</li><li>For iron-on, turn on Mirror before you cut.</li><li>Small writing is hard to weed. Make the design larger, or cut fewer lines of text.</li></ul>
+<h2>Lined or stained paper</h2><p>Ruled lines that are nearly as dark as the ink will be traced. Lower the threshold until they fade, or paint over them in white in any photo editor first.</p>`],
 ['cricut-cuts-square-around-image','Why your Cricut cuts a square around your image, and how to fix it','Cricut cutting a box instead of your shape? The usual cause is a solid background in the picture. How to check it and fix it.',
 `<p>If Design Space shows your picture with a white box behind it, the machine will cut the box. Your file still has a solid background, even if it looks blank on a white page.</p>
 <h2>Check the file first</h2><ol><li>Open the picture over a dark background, or drop it on a colored page in any editor.</li><li>If you see a white or checkered rectangle, the background is part of the picture.</li><li>JPG files cannot be transparent, so a JPG always has a background.</li></ol>
@@ -22,7 +29,7 @@ const G=[
 const page=([s,t,d,b])=>`<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${t} | CutPath</title><meta name="description" content="${d}"><link rel="canonical" href="${BASE}${s}/">
-<meta property="og:title" content="${t}"><meta property="og:description" content="${d}">
+<meta property="og:image" content="${BASE}og.png"><meta name="twitter:card" content="summary_large_image"><meta property="og:title" content="${t}"><meta property="og:description" content="${d}">
 <style>*{box-sizing:border-box;margin:0}body{font:17px/1.65 "Segoe UI",system-ui,sans-serif;background:#0c0e11;color:#eef1f5}
 header,main,footer{max-width:700px;margin:0 auto;padding:0 22px}header{padding-top:22px;font-weight:800;font-size:1.15rem}header a{color:inherit;text-decoration:none}
 a{color:#c6f432}h1{font-size:clamp(1.8rem,5.5vw,2.7rem);line-height:1.12;letter-spacing:-.02em;margin:34px 0 16px;text-wrap:balance}h2{font-size:1.25rem;margin:30px 0 8px}li{margin:7px 0}ol,ul{padding-left:22px}
