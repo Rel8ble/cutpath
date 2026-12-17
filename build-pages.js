@@ -1,6 +1,8 @@
 // Builds the guide pages and sitemap.xml. Run: node build-pages.js
 const fs=require('fs'),path=require('path'),BASE='https://rel8ble.github.io/cutpath/';
 const G=[
+['svg-checker','Free SVG checker for Cricut: why your file will not upload','Cricut Design Space refusing your SVG? Check it free for live text, linked pictures, pattern fills, clipping paths, too many paths and wrong size.',
+require('./svg-checker.js')],
 ['svg-wrong-size-in-cricut-design-space','SVG uploads to Cricut Design Space at the wrong size? How to fix it','SVG opening huge, tiny or a bit too small in Cricut Design Space? What causes it, how to check the file, and how to set the exact size in inches.',
 `<p>You drew it at 6 inches and it lands on the canvas at 4, or at 80. The shape is usually fine. The size information in the file is what went wrong, and you can fix it in under a minute.</p>
 <h2>Quickest fix: type the size</h2><ol><li>Click the design on the canvas in Design Space.</li><li>Keep the lock closed, so width and height change together.</li><li>Type the width you want. An SVG stays sharp at any size.</li></ol>
