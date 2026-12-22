@@ -3,6 +3,8 @@ const fs=require('fs'),path=require('path'),BASE='https://rel8ble.github.io/cutp
 const G=[
 ['svg-checker','Free SVG checker for Cricut: why your file will not upload','Cricut Design Space refusing your SVG? Check it free for live text, linked pictures, pattern fills, clipping paths, too many paths and wrong size.',
 require('./svg-checker.js')],
+['svg-to-dxf-for-silhouette','Free SVG to DXF converter for Silhouette Studio Basic Edition','Silhouette Studio Basic Edition will not open your SVG? Convert SVG to DXF free in your browser, set the width in inches, and save one color at a time.',
+require('./svg-to-dxf.js')],
 ['svg-wrong-size-in-cricut-design-space','SVG uploads to Cricut Design Space at the wrong size? How to fix it','SVG opening huge, tiny or a bit too small in Cricut Design Space? What causes it, how to check the file, and how to set the exact size in inches.',
 `<p>You drew it at 6 inches and it lands on the canvas at 4, or at 80. The shape is usually fine. The size information in the file is what went wrong, and you can fix it in under a minute.</p>
 <h2>Quickest fix: type the size</h2><ol><li>Click the design on the canvas in Design Space.</li><li>Keep the lock closed, so width and height change together.</li><li>Type the width you want. An SVG stays sharp at any size.</li></ol>
@@ -67,6 +69,7 @@ require('./svg-checker.js')],
 <h2>If the cut looks messy</h2><ul><li>Raise "Remove specks" to drop tiny bits that tear vinyl.</li><li>Raise "Simplify" a little for smoother, faster cuts.</li><li>Use fewer colors. Two to four is plenty for most decals.</li><li>Start from the biggest, sharpest copy of the picture you have.</li></ul>`],
 ['png-to-dxf-for-silhouette','How to turn a PNG into a DXF for Silhouette Studio Basic','Silhouette Studio Basic Edition opens DXF files but not SVG. Convert your PNG to DXF in your browser.',
 `<p>The free Basic Edition of Silhouette Studio does not open SVG files. It does open DXF, so you can use your own designs without paying for an upgrade.</p>
+<p>Already have an SVG? Use the free <a href="../svg-to-dxf-for-silhouette/">SVG to DXF converter</a> instead.</p>
 <h2>Steps</h2><ol><li>Open <a href="../">CutPath</a> and drop in your PNG or JPG.</li><li>Pick the Logo or Line art quick start for a single clean outline.</li><li>Check the Cut lines preview.</li><li>Set the width in inches and press DXF.</li><li>In Silhouette Studio, choose File, then Open, and pick the file.</li></ol>
 <h2>Good to know</h2><ul><li>DXF holds lines, not fill colors, so shapes open as outlines.</li><li>If the size looks off, select everything and type the width you want.</li><li>Designer Edition and higher can open the SVG instead.</li></ul>`],
 ['layered-svg-from-image','How to make a layered SVG from any image','Split a picture into one layer per color for multi-color vinyl. Works in your browser with nothing to install.',
