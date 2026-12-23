@@ -96,7 +96,7 @@ a{color:#c6f432}h1{font-size:clamp(1.8rem,5.5vw,2.7rem);line-height:1.12;letter-
 ${b}
 <a class="btn" href="../">Convert an image</a><p>Your first 3 exports are free. Unlimited is $9, one time. Your image stays on your device.</p>
 <h2>More guides</h2><ul>${G.filter(g=>g[0]!==s).map(g=>`<li><a href="../${g[0]}/">${g[1]}</a></li>`).join('')}</ul></main>
-<footer>CutPath is independent and not affiliated with Cricut or Silhouette America.</footer></body></html>
+<footer>CutPath is independent and not affiliated with Cricut or Silhouette America.${s==='svg-to-dxf-for-silhouette'?' <a href="https://vane.toolsaid.com/tool/svg-to-dxf-for-silhouette/">Listed on ToolVane</a>':''}</footer></body></html>
 `;
 for(const g of G){fs.mkdirSync(path.join(__dirname,g[0]),{recursive:true});fs.writeFileSync(path.join(__dirname,g[0],'index.html'),page(g));}
 const u=[BASE,...G.map(g=>BASE+g[0]+'/')];
