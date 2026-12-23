@@ -74,6 +74,10 @@
   .primary{background:var(--accent);color:var(--accent-ink);border:0;border-radius:11px;padding:12px;font-weight:800;font-size:.95rem;transition:transform .12s, filter .12s;text-align:center;text-decoration:none;display:block}
   .primary:hover:not(:disabled){transform:translateY(-1px);filter:brightness(1.07)}
   .trio{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px}
+  .trio.two{grid-template-columns:1fr 1fr}
+  .batch{border:1px solid var(--accent);border-radius:12px;padding:12px}
+  .batch p{font-size:.82rem;color:var(--mute);margin:4px 0 10px}
+  .batch .linkbtn{margin-top:8px}
   .secondary{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:9px 4px;font-weight:700;font-size:.82rem}
   .secondary:hover:not(:disabled){border-color:#3a414d}
   button:disabled{opacity:.4;cursor:not-allowed}
@@ -158,9 +162,19 @@
   <div class="app">
     <aside>
       <div class="drop" id="drop">
-        <strong>Drop, paste or click to add an image</strong>
-        <span>PNG, JPG or WebP</span>
-        <input type="file" id="file" accept="image/*" hidden>
+        <strong>Drop, paste or click to add images</strong>
+        <span>PNG, JPG or WebP. Pick several to convert them all at once</span>
+        <input type="file" id="file" accept="image/*" multiple hidden>
+      </div>
+
+      <div id="batch" class="batch" hidden>
+        <h4>Batch</h4>
+        <p id="bInfo" aria-live="polite"></p>
+        <div class="trio two">
+          <button class="secondary" id="bSvg">All as SVG</button>
+          <button class="secondary" id="bDxf">All as DXF</button>
+        </div>
+        <button class="linkbtn" id="bClear">Clear the batch</button>
       </div>
 
       <div>
@@ -250,6 +264,7 @@
       <div class="card"><b>See the blade path</b><p>Switch to Cut Lines to see exactly what your machine will cut before you waste material.</p></div>
       <div class="card"><b>Fewer points, faster cuts</b><p>Simplify and speck removal strip out the junk that makes machines stutter and tear.</p></div>
       <div class="card"><b>Handwriting from a phone photo</b><p>Evens out shadows on the paper and thickens thin pen strokes, so a recipe card or a note can be cut. <a href="handwriting-to-svg-for-cricut/">See how</a>.</p></div>
+      <div class="card"><b>A whole stack at once</b><p>Pick several pictures, choose the settings on the first, and save every one as SVG or DXF in a single ZIP. <a href="batch-png-to-svg/">See how</a>.</p></div>
       <div class="card"><b>DXF included</b><p>Silhouette Studio Basic Edition opens DXF files, so you do not need a paid upgrade to use your design.</p></div>
       <div class="card"><b>Private by design</b><p>Everything runs in your browser. Your image is never uploaded to a server.</p></div>
       <div class="card"><b>Sized in inches</b><p>Set the width once and the file opens at the size you plan to cut.</p></div>
@@ -265,13 +280,13 @@
       <div class="card plan">
         <b>Free</b>
         <div class="price">$0</div>
-        <ul><li>3 exports</li><li>Every feature included</li><li>No account needed</li></ul>
+        <ul><li>3 exports (a batch uses one per picture)</li><li>Every feature included</li><li>No account needed</li></ul>
         <a class="secondary" style="display:block;text-align:center;text-decoration:none;padding:11px" href="#top">Start converting</a>
       </div>
       <div class="card plan best">
         <b>Unlimited</b>
         <div class="price">$9 <small>one time</small></div>
-        <ul><li>Unlimited SVG, DXF and PNG exports</li><li>No subscription, ever</li><li>Use it for products you sell</li></ul>
+        <ul><li>Unlimited SVG, DXF and PNG exports</li><li>Convert a whole folder at once, saved as one ZIP</li><li>No subscription, ever</li><li>Use it for products you sell</li></ul>
         <a class="primary buy" href="#">Unlock unlimited</a>
       </div>
     </div>
@@ -290,11 +305,11 @@
   </div>
 </section>
 
-<footer><div class="wrap"><!--guides-->Guides: <a href="svg-checker/">Free SVG checker for Cricut: why your file will not upload</a> · <a href="svg-to-dxf-for-silhouette/">Free SVG to DXF converter for Silhouette Studio Basic Edition</a> · <a href="svg-wrong-size-in-cricut-design-space/">SVG uploads to Cricut Design Space at the wrong size? How to fix it</a> · <a href="handwriting-to-svg-for-cricut/">How to turn handwriting into an SVG for Cricut</a> · <a href="cricut-cuts-square-around-image/">Why your Cricut cuts a square around your image, and how to fix it</a> · <a href="svg-black-in-cricut-design-space/">Why is my SVG black in Cricut Design Space? How to get the colors back</a> · <a href="photo-to-svg-for-cricut/">How to turn a photo into an SVG for Cricut</a> · <a href="stencil-svg-for-cricut/">How to make a stencil SVG for Cricut (and keep the middles of letters)</a> · <a href="logo-to-svg-for-cricut/">How to turn a logo into an SVG for Cricut (sharp edges, exact colors)</a> · <a href="png-to-svg-for-cricut/">How to turn a PNG into an SVG for Cricut</a> · <a href="png-to-dxf-for-silhouette/">How to turn a PNG into a DXF for Silhouette Studio Basic</a> · <a href="layered-svg-from-image/">How to make a layered SVG from any image</a><br><!--/guides--><p>Listed on <a href="https://vane.toolsaid.com/tool/cutpath/" rel="noopener">ToolVane</a>.</p>CutPath · PNG to SVG for crafters</div></footer>
+<footer><div class="wrap"><!--guides-->Guides: <a href="svg-checker/">Free SVG checker for Cricut: why your file will not upload</a> · <a href="svg-to-dxf-for-silhouette/">Free SVG to DXF converter for Silhouette Studio Basic Edition</a> · <a href="batch-png-to-svg/">Batch PNG to SVG converter: a whole stack of pictures at once</a> · <a href="svg-wrong-size-in-cricut-design-space/">SVG uploads to Cricut Design Space at the wrong size? How to fix it</a> · <a href="handwriting-to-svg-for-cricut/">How to turn handwriting into an SVG for Cricut</a> · <a href="cricut-cuts-square-around-image/">Why your Cricut cuts a square around your image, and how to fix it</a> · <a href="svg-black-in-cricut-design-space/">Why is my SVG black in Cricut Design Space? How to get the colors back</a> · <a href="photo-to-svg-for-cricut/">How to turn a photo into an SVG for Cricut</a> · <a href="stencil-svg-for-cricut/">How to make a stencil SVG for Cricut (and keep the middles of letters)</a> · <a href="logo-to-svg-for-cricut/">How to turn a logo into an SVG for Cricut (sharp edges, exact colors)</a> · <a href="png-to-svg-for-cricut/">How to turn a PNG into an SVG for Cricut</a> · <a href="png-to-dxf-for-silhouette/">How to turn a PNG into a DXF for Silhouette Studio Basic</a> · <a href="layered-svg-from-image/">How to make a layered SVG from any image</a><br><!--/guides--><p>Listed on <a href="https://vane.toolsaid.com/tool/cutpath/" rel="noopener">ToolVane</a>.</p>CutPath · PNG to SVG for crafters</div></footer>
 
 <div class="modal" id="pay">
   <div class="box">
-    <h3>You used your 3 free exports</h3>
+    <h3 id="payTitle">You used your 3 free exports</h3>
     <p>Unlock unlimited exports on this device. One payment, no subscription.</p>
     <div class="price">$9</div>
     <p>one time</p>
@@ -339,6 +354,67 @@ function readFile(f){
   img.onload = () => { useImage(img); URL.revokeObjectURL(img.src); };
   img.onerror = () => toast('Could not read that image');
   img.src = URL.createObjectURL(f);
+}
+/* ---- batch: every picture gets the settings on screen, saved together as one ZIP ---- */
+let batch = [], busy = false;
+const isPic = f => f && f.type.startsWith('image/');
+function takeFiles(list){
+  if (busy){ toast('Still converting the batch'); return; }
+  const pics = [...list].filter(isPic);
+  if (!pics.length){ if (list.length) toast('That file is not an image'); return; }
+  batch = pics.length > 1 ? pics : [];
+  $('batch').hidden = !batch.length;
+  if (batch.length) $('bInfo').textContent = batch.length + ' pictures. You are looking at the first one. Choose the settings, then save them all in one ZIP.';
+  readFile(pics[0]);
+}
+const loadPic = f => new Promise((ok, no) => {
+  const img = new Image(), u = URL.createObjectURL(f);
+  img.onload = () => { URL.revokeObjectURL(u); ok(img); };
+  img.onerror = () => { URL.revokeObjectURL(u); no(Error('unreadable')); };
+  img.src = u;
+});
+async function runBatch(ext){
+  if (busy || !batch.length) return;
+  const left = FREE_EXPORTS - used();
+  if (!unlocked() && batch.length > left){ showPay(left > 0 ? 'This batch is bigger than your free exports' : ''); return; }
+  busy = true; $('bSvg').disabled = $('bDxf').disabled = true;
+  const files = [], failed = [], names = new Set(), first = batch[0];
+  for (let i = 0; i < batch.length; i++){
+    const pic = batch[i];
+    $('bInfo').textContent = 'Converting ' + (i + 1) + ' of ' + batch.length + ': ' + pic.name;
+    await new Promise(r => setTimeout(r, 20));                       // let the page redraw between pictures
+    try {
+      useImage(await loadPic(pic));
+      if (!layers.some(L => L.loops.length)) throw Error('empty');
+      const base = pic.name.replace(/\.[^.]+$/, '').replace(/[\\/:*?"<>|\x00-\x1f]/g, '-') || 'picture';
+      let name = base, n = 2; while (names.has(name.toLowerCase())) name = base + '-' + n++;
+      names.add(name.toLowerCase());
+      files.push({ name: name + '.' + ext, text: ext === 'dxf' ? buildDXF() : buildSVG(undefined, true) });
+    } catch { failed.push(pic.name); }
+  }
+  if (files.length){
+    if (!unlocked()){ localStorage.setItem('cutpath_exports', used() + files.length); showLeft(); }
+    save(makeZip(files), 'cutpath-batch-' + ext + '.zip');
+  }
+  $('bInfo').textContent = files.length + ' of ' + batch.length + ' converted.' + (failed.length ? ' Nothing to cut in: ' + failed.join(', ') : '');
+  try { useImage(await loadPic(first)); } catch {}
+  busy = false; $('bSvg').disabled = $('bDxf').disabled = false;
+}
+function makeZip(files){                            // plain uncompressed ZIP, no library needed
+  const enc = new TextEncoder(), parts = [], dir = []; let pos = 0;
+  const table = Array.from({ length: 256 }, (_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xEDB88320 ^ (n >>> 1) : n >>> 1; return n >>> 0; });
+  const crc = b => { let c = 0xFFFFFFFF; for (const x of b) c = table[(c ^ x) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+  const num = (...a) => { const o = []; for (const [v, n] of a) for (let i = 0; i < n; i++) o.push((v >>> (8 * i)) & 255); return new Uint8Array(o); };
+  const d = new Date(), time = d.getHours() << 11 | d.getMinutes() << 5 | d.getSeconds() >> 1, day = (d.getFullYear() - 1980) << 9 | (d.getMonth() + 1) << 5 | d.getDate();
+  for (const file of files){
+    const name = enc.encode(file.name), data = enc.encode(file.text), c = crc(data);
+    const common = [[20, 2], [0x800, 2], [0, 2], [time, 2], [day, 2], [c, 4], [data.length, 4], [data.length, 4], [name.length, 2], [0, 2]];
+    parts.push(num([0x04034b50, 4], ...common), name, data);
+    dir.push(num([0x02014b50, 4], [20, 2], ...common, [0, 2], [0, 2], [0, 2], [0, 4], [pos, 4]), name);
+    pos += 30 + name.length + data.length;
+  }
+  const size = dir.reduce((s, x) => s + x.length, 0);
+  return new Blob([...parts, ...dir, num([0x06054b50, 4], [0, 2], [0, 2], [files.length, 2], [files.length, 2], [size, 4], [pos, 4], [0, 2])], { type: 'application/zip' });
 }
 function sample(){
   const c = document.createElement('canvas'); c.width = 800; c.height = 600;
@@ -457,6 +533,13 @@ function colorLayers(){
     const sum = cen.map(() => [0, 0, 0, 0]);
     for (const s of smp){ const j = near(s[0], s[1], s[2]); sum[j][0] += s[0]; sum[j][1] += s[1]; sum[j][2] += s[2]; sum[j][3]++; }
     cen = cen.map((c, j) => sum[j][3] ? [sum[j][0] / sum[j][3], sum[j][1] / sum[j][3], sum[j][2] / sum[j][3]] : c);
+  }
+  // JPG blur makes thin slivers of almost the same color: fold those into the real color next to them
+  const share = cen.map(() => 0); for (const s of smp) share[near(s[0], s[1], s[2])] += 1 / smp.length;
+  for (let j = cen.length - 1; j >= 0; j--){
+    if (share[j] >= 0.03) continue;
+    let bi = -1, bd = 700; cen.forEach((c, i) => { const d = (c[0] - cen[j][0]) ** 2 + (c[1] - cen[j][1]) ** 2 + (c[2] - cen[j][2]) ** 2; if (i !== j && share[i] > share[j] && d < bd){ bd = d; bi = i; } });
+    if (bi >= 0){ share[bi] += share[j]; share.splice(j, 1); cen.splice(j, 1); }
   }
   const kk = cen.length, lab = new Uint8Array(n).fill(255), count = new Array(kk).fill(0);
   for (let i = 0, p = 0; i < n; i++, p += 4){ if (px[p + 3] < 128) continue; const j = near(px[p], px[p + 1], px[p + 2]); lab[i] = j; count[j]++; }
@@ -649,9 +732,10 @@ function showLeft(){
   if (unlocked()){ $('left').innerHTML = '<b>Unlimited</b> exports'; return; }
   const l = Math.max(0, FREE_EXPORTS - used()); $('left').innerHTML = '<b>' + l + '</b> free export' + (l === 1 ? '' : 's') + ' left';
 }
+function showPay(title){ $('payTitle').textContent = title || 'You used your 3 free exports'; $('pay').classList.add('show'); }
 function allow(){
   if (unlocked()) return true;
-  if (used() >= FREE_EXPORTS){ $('pay').classList.add('show'); return false; }
+  if (used() >= FREE_EXPORTS){ showPay(); return false; }
   localStorage.setItem('cutpath_exports', used() + 1); showLeft(); return true;
 }
 function save(data, name, type){
@@ -697,13 +781,14 @@ if (new URLSearchParams(location.search).get('unlock') === 'thanks'){
 
 /* ---- controls ---- */
 $('drop').onclick = () => $('file').click();
-$('file').onchange = e => readFile(e.target.files[0]);
+$('file').onchange = e => { takeFiles(e.target.files); e.target.value = ''; };
+$('bSvg').onclick = () => runBatch('svg'); $('bDxf').onclick = () => runBatch('dxf');
+$('bClear').onclick = () => { if (!busy){ batch = []; $('batch').hidden = true; } };
 ['dragenter', 'dragover'].forEach(t => $('drop').addEventListener(t, e => { e.preventDefault(); $('drop').classList.add('over'); }));
 ['dragleave', 'drop'].forEach(t => $('drop').addEventListener(t, e => { e.preventDefault(); $('drop').classList.remove('over'); }));
-$('drop').addEventListener('drop', e => readFile(e.dataTransfer.files[0]));
 window.addEventListener('dragover', e => e.preventDefault());
-window.addEventListener('drop', e => { e.preventDefault(); if (e.dataTransfer.files[0]) readFile(e.dataTransfer.files[0]); });
-window.addEventListener('paste', e => { const it = [...e.clipboardData.items].find(i => i.type.startsWith('image/')); if (it) readFile(it.getAsFile()); });
+window.addEventListener('drop', e => { e.preventDefault(); takeFiles(e.dataTransfer.files); });
+window.addEventListener('paste', e => { const it = [...e.clipboardData.items].find(i => i.type.startsWith('image/')); if (it) takeFiles([it.getAsFile()]); });
 
 function setMode(m, quiet){
   mode = m; $('mMono').classList.toggle('on', m === 'mono'); $('mColor').classList.toggle('on', m === 'color');
