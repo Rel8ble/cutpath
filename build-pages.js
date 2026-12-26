@@ -9,6 +9,8 @@ require('./svg-to-dxf.js')],
 require('./stencil-maker.js')],
 ['name-decal-maker','Free name decal maker for Cricut: joined letters with a backing layer','Type a name and download a layered SVG or DXF with overlapping letters already welded and an offset backing layer. Free, sized in inches, no sign-up.',
 require('./name-decal.js')],
+['split-large-design-for-cricut','Design too big for your Cricut mat? Free tool to split it into pieces','Split a large SVG, PNG or JPG into mat-size pieces for Cricut or Silhouette. Set the finished width and overlap, and save every piece as SVG or DXF. Free.',
+require('./design-splitter.js')],
 ['first-cricut-project','Your first Cricut project: cut your own name or picture','New Cricut? Make a first decal from your own name or picture: the free file, the test cut, weeding and transfer tape, and what to check if the cut goes wrong.',
 `<p>The quickest first win is a small vinyl name decal. It is one color, it uses very little material, and it teaches every step you will need later. Here is the whole path, using your own design.</p>
 <h2>What you need</h2><ul><li>Your machine, set up in the Cricut Design Space app. Cricut says the app is free and <a href="https://cricut.com/blog/faqs/do-i-need-a-subscription-to-use-design-space/" rel="noopener">does not need a subscription</a>.</li><li>A small piece of adhesive vinyl and some transfer tape.</li><li>A cutting mat, unless your machine and vinyl are made to work without one.</li><li>A weeding hook, or a pin and a little patience.</li></ul>
