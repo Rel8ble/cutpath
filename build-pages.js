@@ -1,6 +1,8 @@
 // Builds the guide pages and sitemap.xml. Run: node build-pages.js
 const fs=require('fs'),path=require('path'),BASE='https://rel8ble.github.io/cutpath/';
 const G=[
+['offset-maker-for-cricut','Free offset maker for Cricut: add a border around any image','Cricut offset tool missing, or need more than 1 inch? Add an even border around a PNG, JPG or SVG and save a sticker PNG, SVG or DXF. Free, sized in inches.',
+require('./offset-maker.js')],
 ['svg-checker','Free SVG checker for Cricut: why your file will not upload','Cricut Design Space refusing your SVG? Check it free for live text, linked pictures, pattern fills, clipping paths, too many paths and wrong size.',
 require('./svg-checker.js')],
 ['svg-to-dxf-for-silhouette','Free SVG to DXF converter for Silhouette Studio Basic Edition','Silhouette Studio Basic Edition will not open your SVG? Convert SVG to DXF free in your browser, set the width in inches, and save one color at a time.',
